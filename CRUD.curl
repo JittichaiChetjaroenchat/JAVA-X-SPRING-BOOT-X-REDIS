@@ -1,0 +1,8 @@
+===== Set =====
+curl --location --request POST 'http://localhost:5555/redis/set?key=test&value=hello&ttl=120'
+
+===== Get =====
+curl --location 'http://localhost:5555/redis/get?key=test'
+
+===== Delete =====
+curl --location --request DELETE 'http://localhost:5555/redis/delete?key=test'

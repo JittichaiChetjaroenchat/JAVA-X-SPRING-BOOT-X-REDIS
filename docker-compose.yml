@@ -1,0 +1,13 @@
+services:
+  redis:
+    image: docker.io/library/redis:8.2.1
+    container_name: redis_8_2_1
+    command:
+      - bash
+      - -c
+      - |
+        echo "user default off" > /usr/local/etc/users.acl
+        echo "user redis on >pass1234 ~* +@all" >> /usr/local/etc/users.acl
+        exec redis-server --aclfile /usr/local/etc/users.acl
+    ports:
+      - "6379:6379"
